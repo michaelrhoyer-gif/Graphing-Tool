@@ -1,0 +1,13 @@
+{
+  "name": "manual-graph-sketcher",
+  "version": "1.0.0",
+  "description": "A browser-based manual graph sketcher for college algebra students — draw piecewise functions by hand on a coordinate plane.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["graph", "algebra", "piecewise", "coordinate-plane", "education", "sketch"],
+  "license": "MIT",
+  "private": true
+}

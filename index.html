@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Manual Graph Sketcher</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Toolbar -->
+    <aside id="toolbar" aria-label="Drawing tools">
+      <div class="brand">
+        <span class="brand-mark">∿</span>
+        <span class="brand-name">Graph Sketcher</span>
+      </div>
+
+      <div class="tool-group" role="group" aria-label="Tools">
+        <button class="tool" data-tool="select" title="Select &amp; move (V)" aria-label="Select and move points">
+          <svg viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></svg>
+        </button>
+        <button class="tool" data-tool="point" title="Place point (P)" aria-label="Place point">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>
+        </button>
+        <button class="tool" data-tool="segment" title="Line segment (L)" aria-label="Draw line segment">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="5" r="2.4"/><line x1="6.6" y1="17.4" x2="17.4" y2="6.6"/></svg>
+        </button>
+        <button class="tool" data-tool="ray" title="Ray with arrowhead (R)" aria-label="Draw ray">
+          <svg viewBox="0 0 24 24"><circle cx="4" cy="20" r="2.4"/><line x1="5.6" y1="18.4" x2="18" y2="6"/><path d="M20 4l-1.5 5.5L14.5 8z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button class="tool" data-tool="pencil" title="Freehand pencil (F)" aria-label="Freehand pencil">
+          <svg viewBox="0 0 24 24"><path d="M4 20l3-1 10-10-2-2L5 17z"/><line x1="14" y1="7" x2="17" y2="10"/></svg>
+        </button>
+        <button class="tool" data-tool="open" title="Open-circle endpoint (O)" aria-label="Open circle endpoint">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></svg>
+        </button>
+        <button class="tool" data-tool="closed" title="Closed-circle endpoint (C)" aria-label="Closed circle endpoint">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/></svg>
+        </button>
+        <button class="tool" data-tool="eraser" title="Eraser — click a piece to delete (E)" aria-label="Eraser">
+          <svg viewBox="0 0 24 24"><path d="M4 15l7-7 6 6-4 4H8z"/><line x1="4" y1="20" x2="20" y2="20"/></svg>
+        </button>
+        <button class="tool" data-tool="pan" title="Pan / move view (H or hold Space)" aria-label="Pan view">
+          <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" /><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>
+        </button>
+      </div>
+
+      <hr />
+
+      <div class="control">
+        <label>Piece color</label>
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="control checks">
+        <label class="check"><input type="checkbox" id="snapToggle" checked /> <span>Snap to grid</span></label>
+        <label class="check"><input type="checkbox" id="dashToggle" /> <span>Dashed guide line</span></label>
+      </div>
+
+      <hr />
+
+      <div class="control window">
+        <label>Graph window</label>
+        <div class="win-grid">
+          <span>x min</span><input type="number" id="xMin" value="-10" step="1" />
+          <span>x max</span><input type="number" id="xMax" value="10" step="1" />
+          <span>y min</span><input type="number" id="yMin" value="-10" step="1" />
+          <span>y max</span><input type="number" id="yMax" value="10" step="1" />
+        </div>
+        <button class="btn" id="applyWindow">Apply window</button>
+      </div>
+
+      <div class="tool-group zoom" role="group" aria-label="View">
+        <button class="btn" id="zoomIn" title="Zoom in">＋</button>
+        <button class="btn" id="zoomOut" title="Zoom out">－</button>
+        <button class="btn" id="resetView" title="Reset to −10…10">Reset</button>
+      </div>
+
+      <hr />
+
+      <div class="tool-group actions" role="group" aria-label="Edit">
+        <button class="btn" id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+        <button class="btn" id="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+      </div>
+      <div class="tool-group actions">
+        <button class="btn danger" id="clear" title="Delete everything">Clear all</button>
+        <button class="btn primary" id="exportPng" title="Download graph as PNG">Export PNG</button>
+      </div>
+    </aside>
+
+    <!-- Graph -->
+    <main id="stage">
+      <canvas id="board" aria-label="Coordinate plane"></canvas>
+      <div id="readout">
+        <span id="cursorCoord">cursor: —</span>
+        <span id="selCoord"></span>
+        <span id="hint" class="hint"></span>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
